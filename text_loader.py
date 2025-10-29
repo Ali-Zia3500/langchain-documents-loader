@@ -1,0 +1,34 @@
+from langchain_community.documents_loaders import TextLoader
+from langchain_openai import ChatOpenAI
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import PromptTemplate
+from dotenv import load_dotenv
+
+load_dotenv()
+loader = TextLoader('cricket.txt',encoding ='utf-8')
+docs = loader.load()
+
+
+parser = StrOutputParser()
+model = ChatOpenAI()
+prompt = PromptTemplate(
+    template='Write a summary for following poem \n {poem}',
+    input_variables=['poem']
+)
+
+chain = prompt | model | parser 
+chain.invoke({'poem':docs[0].page_content})
+
+
+print(docs)
+
+print(type(docs))
+
+print(len(docs))
+
+print(docs[0])
+
+print(docs[0].page_content)
+
+
+print(docs[0].metadate)
